@@ -3489,7 +3489,7 @@
             let paystackOpened = false;
 
             try {
-                const initResponse = await fetch('https://swiftselect-backend.onrender.com/api/paystack/initialize', {
+                const initResponse = await fetch('/api/paystack/initialize', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
@@ -3507,7 +3507,7 @@
                 paystack.resumeTransaction(initData.access_code, {
                     onSuccess: async (transaction) => {
                         try {
-                            const verifyResponse = await fetch(`https://swiftselect-backend.onrender.com/api/paystack/verify/${transaction.reference}`);
+                            const verifyResponse = await fetch('/api/paystack/verify/' + transaction.reference);
                             const verifyData = await verifyResponse.json();
 
                             if (verifyData.status && verifyData.data.status === 'success') {
