@@ -1415,7 +1415,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-        
+        import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         const IDB_CONFIG = {
             dbName: "SwiftSelectDB",
             storeName: "storeState",
@@ -1597,7 +1597,8 @@
         };
 
         const app = initializeApp(firebaseConfig);
-        const db = getDatabase(app);
+        const db = getDatabase(app);    
+        const auth = getAuth(app);
 
         const stateRef   = ref(db, 'swiftStoreState');
         const ordersRef  = ref(db, 'swiftOrders');
