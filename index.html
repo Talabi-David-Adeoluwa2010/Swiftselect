@@ -4079,14 +4079,27 @@
             }
         };
 
-        window.checkAdminPassword = function() {
+                window.checkAdminPassword = function() {
+            // 1. Ask for the Admin Email
+            const email = prompt("Enter Admin Email:");
+            if (!email) return;
+            
+            // 2. Ask for the Admin Password
             const password = prompt("Enter Admin Password:");
-            if (password === "davidSING123.@") {
-                renderAdminDashboard();
-                openAdminPage();
-            } else if (password !== null) {
-                alert("Incorrect password!");
-            }
+            if (!password) return;
+
+            // 3. Send it to Google Firebase to verify securely
+            signInWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    // Login successful!
+                    alert("Welcome back, Admin.");
+                    renderAdminDashboard();
+                    openAdminPage();
+                })
+                .catch((error) => {
+                    // Login failed
+                    alert("Access Denied: Invalid email or password.");
+                });
         };
 
         window.openAdminPage = function() {
